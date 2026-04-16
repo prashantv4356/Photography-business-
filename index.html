@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClickByPrashant | Studio Billing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #c5a059; --bg: #0a0a0a; --card: #161616; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: white; margin: 0; padding: 15px; }
+        
+        header { text-align: center; padding: 30px 0; border-bottom: 2px solid var(--gold); margin-bottom: 20px; }
+        .logo { font-size: 26px; font-weight: bold; color: var(--gold); text-transform: uppercase; letter-spacing: 3px; }
+
+        .container { max-width: 600px; margin: auto; }
+        h2 { color: var(--gold); text-align: center; margin-top: 30px; text-transform: uppercase; font-size: 18px; }
+
+        /* Package Cards */
+        .service-item { 
+            background: var(--card); border: 1px solid #333; 
+            padding: 20px; border-radius: 10px; margin-bottom: 15px;
+            transition: 0.3s;
+        }
+        .pkg-name { font-size: 19px; font-weight: bold; color: #fff; }
+        .pkg-desc { font-size: 12px; color: #888; margin: 5px 0; line-height: 1.4; }
+        .pkg-price { font-size: 18px; color: var(--gold); font-weight: bold; margin: 10px 0; }
+        
+        .btn-select { 
+            background: transparent; border: 1px solid var(--gold); color: var(--gold); 
+            padding: 10px; width: 100%; cursor: pointer; font-weight: bold; border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .btn-select:hover { background: var(--gold); color: #000; }
+
+        /* Billing Section */
+        .billing-section { background: #111; padding: 20px; border-radius: 12px; border: 1px solid #333; margin-top: 30px; }
+        .bill-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .bill-table th { text-align: left; color: var(--gold); border-bottom: 1px solid #333; padding: 10px; }
+        .bill-table td { padding: 10px; border-bottom: 1px solid #222; font-size: 14px; }
+
+        .input-group { margin-top: 20px; }
+        label { display: block; margin-bottom: 5px; color: var(--gold); font-size: 13px; font-weight: bold; }
+        input, select { width: 100%; padding: 12px; border-radius: 5px; border: 1px solid #444; background: #000; color: white; box-sizing: border-box; margin-bottom: 15px; }
+
+        .total-display { font-size: 26px; text-align: center; margin: 25px 0; color: var(--gold); font-weight: bold; }
+        .btn-pay { background: #25D366; color: white; width: 100%; padding: 18px; font-size: 18px; border-radius: 50px; text-align: center; font-weight: bold; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<header><div class="logo">ClickByPrashant</div></header>
+
+<div class="container">
+    <h2>Wedding Packages</h2>
+    
+    <div class="service-item">
+        <span class="pkg-name">Wedding Basic (Silver)</span>
+        <p class="pkg-desc">Traditional Photo + Traditional Video (HD) + Album</p>
+        <div class="pkg-price">₹30,000</div>
+        <button class="btn-select" onclick="addToBill('Wedding Silver', 30000)">Add to Bill</button>
+    </div>
+
+    <div class="service-item">
+        <span class="pkg-name">Wedding Cinematic (Gold)</span>
+        <p class="pkg-desc">Cinematic Teaser + 4K Highlights + Candid Photo + 1 Luxury Album</p>
+        <div class="pkg-price">₹75,000</div>
+        <button class="btn-select" onclick="addToBill('Wedding Gold', 75000)">Add to Bill</button>
+    </div>
+
+    <div class="service-item">
+        <span class="pkg-name">Wedding Premium (Diamond)</span>
+        <p class="pkg-desc">Full Crew + Drone + Same Day Edit + 2 Premium Albums + 4K Multi-Cam</p>
+        <div class="pkg-price">₹1,20,000</div>
+        <button class="btn-select" onclick="addToBill('Wedding Diamond', 120000)">Add to Bill</button>
+    </div>
+
+    <h2>Other Services</h2>
+    <div class="service-item">
+        <span class="pkg-name">Music Video</span>
+        <div class="pkg-price">₹15,000</div>
+        <button class="btn-select" onclick="addToBill('Music Video', 15000)">Add to Bill</button>
+    </div>
+
+    <div class="service-item">
+        <span class="pkg-name">Pre-Wedding</span>
+        <div class="pkg-price">₹25,000</div>
+        <button class="btn-select" onclick="addToBill('Pre-Wedding', 25000)">Add to Bill</button>
+    </div>
+
+    <div class="service-item">
+        <span class="pkg-name">Photoshoot</span>
+        <div class="pkg-price">₹5,000</div>
+        <button class="btn-select" onclick="addToBill('Photoshoot', 5000)">Add to Bill</button>
+    </div>
+
+    <div class="billing-section">
+        <h3 style="color: var(--gold); text-align: center; margin: 0;">Digital Bill Summary</h3>
+        
+        <table class="bill-table">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody id="billBody"></tbody>
+        </table>
+
+        <div class="input-group">
+            <label>Client Name</label>
+            <input type="text" id="custName" placeholder="Enter Client Name">
+            
+            <label>Client Mobile Number</label>
+            <input type="tel" id="custMobile" placeholder="Enter Client Phone Number">
+
+            <label>Payment Method</label>
+            <select id="payOption">
+                <option value="Google Pay">Google Pay</option>
+                <option value="PhonePe / UPI">PhonePe / UPI</option>
+                <option value="PayPal">PayPal</option>
+            </select>
+        </div>
+
+        <div class="total-display">Total: ₹<span id="finalAmt">0</span></div>
+
+        <button class="btn-pay" onclick="sendWhatsAppBill()">Send Bill & Pay via WhatsApp</button>
+    </div>
+</div>
+
+<script>
+    let items = [];
+    let total = 0;
+    const myWhatsApp = "918580806251"; 
+
+    function addToBill(name, price) {
+        items.push({name, price});
+        total += price;
+        
+        let row = `<tr><td>${name}</td><td>₹${price.toLocaleString()}</td></tr>`;
+        document.getElementById('billBody').innerHTML += row;
+        document.getElementById('finalAmt').innerText = total.toLocaleString('en-IN');
+        alert(name + " added to bill!");
+    }
+
+    function sendWhatsAppBill() {
+        const name = document.getElementById('custName').value;
+        const mobile = document.getElementById('custMobile').value;
+        const method = document.getElementById('payOption').value;
+
+        if(!name || !mobile || total === 0) {
+            alert("Bhai, Details bharein aur kam se kam ek package select karein!");
+            return;
+        }
+
+        let msg = `*--- CLICKBYPRASHANT STUDIO BILL ---*%0A`;
+        msg += `*Client Name:* ${name}%0A`;
+        msg += `*Client Mobile:* ${mobile}%0A`;
+        msg += `----------------------------%0A`;
+        msg += `*Selected Packages:*%0A`;
+        
+        items.forEach((item, i) => {
+            msg += `${i+1}. ${item.name} - ₹${item.price.toLocaleString()}%0A`;
+        });
+
+        msg += `----------------------------%0A`;
+        msg += `*GRAND TOTAL:* ₹${total.toLocaleString()}%0A`;
+        msg += `*PAYMENT MODE:* ${method}%0A`;
+        msg += `----------------------------%0A`;
+        msg += `Bhai, mera bill confirm kardo aur payment details bhej do.`;
+
+        // Direct WhatsApp Link (Best for mobile app redirection)
+        const url = "https://api.whatsapp.com/send?phone=" + myWhatsApp + "&text=" + msg;
+        
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
